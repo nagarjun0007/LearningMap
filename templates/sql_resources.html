@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SQL Practice | LearningMap</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f7f8fc; color: #17243c; font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      a { color: #344ebd; }
+      a:focus-visible { outline: 3px solid #8da1ff; outline-offset: 4px; }
+      header { background: white; border-bottom: 1px solid #e6eaf1; }
+      .container { max-width: 1000px; margin: auto; padding: 0 24px; }
+      .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; }
+      .brand { display: flex; align-items: center; gap: 11px; color: #17243c; font-size: 17px; font-weight: 800; text-decoration: none; }
+      .mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #4263eb; color: white; font-size: 12px; }
+      .back { font-size: 13px; font-weight: 700; text-decoration: none; }
+      main { padding: 48px 0 80px; }
+      .eyebrow { color: #4056b6; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+      h1 { margin: 10px 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.15; letter-spacing: -.04em; }
+      .intro { max-width: 720px; color: #53617a; }
+      .note, section { margin-top: 24px; padding: 24px; border: 1px solid #e6eaf1; border-radius: 14px; background: white; }
+      .note { background: #edf1ff; border-color: #dce4ff; color: #34425d; }
+      h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; }
+      section > p { color: #53617a; }
+      .section-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .download { color: #344ebd; font-size: 13px; font-weight: 700; }
+      pre { overflow-x: auto; padding: 18px; border-radius: 10px; background: #f3f5fc; color: #263653; font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+      @media (max-width: 600px) { .container { padding: 0 16px; } main { padding-top: 30px; } .note, section { padding: 18px; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <a class="brand" href="{{ url_for('home') }}"><span class="mark">LM</span> LearningMap</a>
+        <a class="back" href="{{ url_for('data_engineering') }}#sql">&larr; SQL roadmap</a>
+      </div>
+    </header>
+    <main class="container">
+      <div class="eyebrow">Learning resources / SQL</div>
+      <h1>Practice SQL with a sales dataset.</h1>
+      <p class="intro">Create a small store database and work through questions from beginner to advanced. Copy the script below or download the files to practice locally.</p>
+      <div class="note"><strong>Get started:</strong> Open SQLite or a SQLite-compatible editor, create a new empty database, and run the entire setup script once. Then write your queries using the questions below. The script creates four tables and sample rows.</div>
+      <section>
+        <div class="section-header"><h2>1. Create your dataset</h2><a class="download" href="{{ url_for('sql_resource_file', filename='sales_setup.sql') }}">Download SQL script &darr;</a></div>
+        <p>Copy and run this SQLite script to create the tables and sample data.</p>
+        <pre><code>{{ setup_sql }}</code></pre>
+      </section>
+      <section>
+        <div class="section-header"><h2>2. Solve the questions</h2><a class="download" href="{{ url_for('sql_resource_file', filename='questions.txt') }}">Download questions &darr;</a></div>
+        <p>Try each question yourself before moving on.</p>
+        <pre>{{ questions }}</pre>
+      </section>
+    </main>
+  </body>
+</html>

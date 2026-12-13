@@ -1,0 +1,21 @@
+SQL PRACTICE: SALES DATASET
+
+Use the SQLite setup script in a new, empty database. Order dates use the
+YYYY-MM-DD format. For revenue questions, exclude cancelled orders and use
+order_items.quantity * order_items.unit_price.
+
+BEGINNER
+1. List all products, ordered by price from highest to lowest.
+2. Find customers who live in Seattle.
+3. Show orders placed in January 2026.
+
+INTERMEDIATE
+4. Count completed orders for each customer. Include customers with no orders.
+5. Calculate total revenue for each completed order.
+6. Find the total number of units sold per product, excluding cancelled orders.
+7. List customers who have never placed an order.
+
+CHALLENGE
+8. Calculate completed-order revenue by month.
+9. Rank customers by completed-order revenue using a window function.
+10. Find products that have never appeared in a completed order.

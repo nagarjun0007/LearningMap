@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Follow practical learning roadmaps from the basics to real projects.">
+    <title>LearningMap | Find your path</title>
+    <style>
+      :root { color-scheme: light; --ink: #17243c; --muted: #65728a; --blue: #4263eb; --line: #e6eaf1; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: #f7f8fc; color: var(--ink); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      a { color: inherit; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #8da1ff; outline-offset: 4px; }
+      .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+      header { background: white; border-bottom: 1px solid var(--line); }
+      .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+      .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--blue); color: white; font-size: 12px; letter-spacing: 0; }
+      nav a { color: #53617a; font-size: 13px; font-weight: 700; text-decoration: none; }
+      nav a:hover { color: var(--blue); }
+      main { padding: 48px 0 90px; }
+      .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr); align-items: center; gap: clamp(30px, 5vw, 70px); padding: clamp(32px, 6vw, 66px); border-radius: 22px; background: #edf1ff; color: #17243c; }
+      .hero::after { content: ""; position: absolute; width: 370px; height: 370px; right: -120px; top: -180px; border: 65px solid rgba(100, 122, 224, .1); border-radius: 50%; pointer-events: none; }
+      .hero-copy, .path-preview { position: relative; z-index: 1; }
+      .eyebrow { color: #a8b7ff; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+      .hero .eyebrow { color: #4056b6; }
+      h1 { max-width: 600px; margin: 16px 0; font-size: clamp(38px, 5vw, 57px); line-height: 1.08; letter-spacing: -.05em; }
+      h1 span { color: #4059cc; }
+      .hero-copy p { max-width: 500px; color: #43516c; font-size: 16px; }
+      .button { display: inline-block; margin-top: 16px; padding: 11px 18px; border-radius: 9px; background: #4059cc; color: white; font-size: 13px; font-weight: 750; text-decoration: none; }
+      .button:hover { background: #3045a7; }
+      .hero-note { display: block; margin-top: 15px; color: #52617d; font-size: 12px; }
+      .path-preview { padding: 23px; border: 1px solid #d5def8; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(40, 61, 125, .1); }
+      .preview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #53617a; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .preview-dot { width: 7px; height: 7px; border-radius: 50%; background: #23876c; box-shadow: 0 0 0 4px rgba(35, 135, 108, .12); }
+      .preview-heading { margin: 16px 0 4px; font-size: 20px; letter-spacing: -.03em; }
+      .preview-subtitle { margin: 0 0 20px; color: #53617a; font-size: 12px; }
+      .path-stops { position: relative; display: grid; gap: 8px; }
+      .path-stops::before { content: ""; position: absolute; left: 18px; top: 20px; bottom: 20px; width: 1px; background: #c7d1ef; }
+      .path-stop { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 7px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #263653; font: inherit; text-align: left; cursor: pointer; }
+      .path-stop:hover, .path-stop[aria-pressed="true"] { border-color: #c9d4fa; background: #edf1ff; }
+      .stop-number { position: relative; display: grid; flex: 0 0 23px; place-items: center; height: 23px; border-radius: 50%; background: #e2e8fa; color: #4056a4; font-size: 10px; font-weight: 800; }
+      .path-stop[aria-pressed="true"] .stop-number { background: #4059cc; color: white; }
+      .stop-label { font-size: 12px; font-weight: 700; }
+      .preview-detail { min-height: 84px; margin-top: 16px; padding: 15px; border-radius: 10px; background: #f3f5fc; }
+      .detail-week { color: #4056b6; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .preview-detail p { margin: 5px 0 0; color: #34425d; font-size: 12px; line-height: 1.5; }
+      .preview-link { display: inline-block; margin-top: 12px; color: #344ebd; font-size: 12px; font-weight: 700; text-decoration: none; }
+      .preview-link:hover { color: #243784; text-decoration: underline; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 64px; }
+      .step { padding: 20px 22px; border: 1px solid var(--line); border-radius: 13px; background: white; }
+      .step strong { display: block; font-size: 14px; }
+      .step span { color: var(--muted); font-size: 12px; }
+      .section-heading .eyebrow { color: var(--blue); }
+      h2 { margin: 6px 0 4px; font-size: 30px; line-height: 1.2; letter-spacing: -.04em; }
+      .section-heading p { margin: 0; color: var(--muted); }
+      .card { display: block; margin-top: 24px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: white; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+      .card:hover { border-color: #bac6ff; box-shadow: 0 10px 30px rgba(37, 57, 110, .07); }
+      .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+      .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: #edf0ff; color: #5268dc; font-size: 14px; font-weight: 800; }
+      .badge { padding: 5px 10px; border-radius: 7px; background: #f0f3ff; color: #5064c9; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+      h3 { margin: 20px 0 5px; font-size: 21px; letter-spacing: -.03em; }
+      .card p { max-width: 640px; margin: 0; color: var(--muted); }
+      .card-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+      .tag { padding: 5px 10px; border-radius: 6px; background: #f5f6fa; color: #68758a; font-size: 11px; font-weight: 700; }
+      .card-link { margin-left: auto; color: var(--blue); font-size: 13px; font-weight: 800; }
+      footer { padding: 24px 0; border-top: 1px solid var(--line); color: #929caf; font-size: 12px; }
+      @media (max-width: 760px) {
+        .hero { grid-template-columns: 1fr; }
+        .path-preview { max-width: 500px; width: 100%; }
+      }
+      @media (max-width: 600px) {
+        .container { width: calc(100% - 32px); }
+        main { padding-top: 24px; }
+        .steps { grid-template-columns: 1fr; gap: 8px; margin-bottom: 44px; }
+        .step { padding: 14px 18px; }
+        .card { padding: 22px; }
+        .card-link { flex-basis: 100%; margin: 8px 0 0; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">LM</span> LearningMap</a>
+        <nav aria-label="Main navigation"><a href="#roadmaps">Explore roadmaps</a></nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Less searching. More building.</div>
+          <h1>Every skill has<br>a <span>starting point.</span></h1>
+          <p>Turn the overwhelming into a plan. Follow a handpicked path from your first lesson to a project you can share.</p>
+          <a class="button" href="#roadmaps">Find your learning path &darr;</a>
+          <span class="hero-note">Start where you are. Learn at your own pace.</span>
+        </div>
+        <div class="path-preview" aria-label="Preview the data engineering learning path">
+          <div class="preview-top"><span>A peek at your path</span><span class="preview-dot" aria-hidden="true"></span></div>
+          <h2 class="preview-heading">Data Engineering</h2>
+          <p class="preview-subtitle">Choose a stop to see what you'll learn.</p>
+          <div class="path-stops" aria-label="Explore roadmap stages">
+            <button type="button" class="path-stop" aria-pressed="true" data-week="Weeks 1–2" data-detail="Ask better questions of your data with SQL." data-anchor="sql"><span class="stop-number">01</span><span class="stop-label">Start with SQL</span></button>
+            <button type="button" class="path-stop" aria-pressed="false" data-week="Week 3" data-detail="Turn the basics of Python into practical data scripts." data-anchor="python"><span class="stop-number">02</span><span class="stop-label">Build with Python</span></button>
+            <button type="button" class="path-stop" aria-pressed="false" data-week="Weeks 5–6" data-detail="Explore large-scale data with Spark and Databricks." data-anchor="spark"><span class="stop-number">03</span><span class="stop-label">Scale up with Spark</span></button>
+            <button type="button" class="path-stop" aria-pressed="false" data-week="Week 9" data-detail="Learn to move and orchestrate data with Azure Data Factory." data-anchor="adf"><span class="stop-number">04</span><span class="stop-label">Connect it with ADF</span></button>
+          </div>
+          <div class="preview-detail" aria-live="polite" aria-atomic="true">
+            <div class="detail-week">Weeks 1–2</div>
+            <p class="detail-text">Ask better questions of your data with SQL.</p>
+          </div>
+          <a class="preview-link" href="{{ url_for('data_engineering') }}#sql">Explore this stage &rarr;</a>
+        </div>
+      </section>
+      <div class="steps" aria-label="How LearningMap works">
+        <div class="step"><strong>01 &nbsp; Pick a path</strong><span>Choose what you want to learn.</span></div>
+        <div class="step"><strong>02 &nbsp; Learn &amp; practice</strong><span>Follow courses and build your skills.</span></div>
+        <div class="step"><strong>03 &nbsp; Build a project</strong><span>Put what you learned into action.</span></div>
+      </div>
+      <section id="roadmaps" aria-labelledby="roadmaps-title">
+        <div class="section-heading">
+          <div class="eyebrow">Start learning</div>
+          <h2 id="roadmaps-title">Explore the roadmaps</h2>
+          <p>Structured learning paths, from the basics to a project.</p>
+        </div>
+        <a class="card" href="{{ url_for('data_engineering') }}">
+          <div class="card-top"><span class="icon">DE</span><span class="badge">BEGINNER FRIENDLY</span></div>
+          <h3>Data Engineering</h3>
+          <p>Learn SQL, Python, Pandas, Spark, Databricks, and Azure Data Factory, then put your skills to work on real projects.</p>
+          <div class="card-bottom"><span class="tag">11 weeks</span><span class="tag">7 stages</span><span class="tag">2 projects</span><span class="card-link">View roadmap &rarr;</span></div>
+        </a>
+      </section>
+    </main>
+    <footer><div class="container">LearningMap &nbsp;·&nbsp; Learn at your own pace.</div></footer>
+    <script>
+      const stops = document.querySelectorAll(".path-stop");
+      const week = document.querySelector(".detail-week");
+      const detail = document.querySelector(".detail-text");
+      const previewLink = document.querySelector(".preview-link");
+      stops.forEach((stop) => {
+        stop.addEventListener("click", () => {
+          stops.forEach((item) => item.setAttribute("aria-pressed", "false"));
+          stop.setAttribute("aria-pressed", "true");
+          week.textContent = stop.dataset.week;
+          detail.textContent = stop.dataset.detail;
+          previewLink.hash = stop.dataset.anchor;
+        });
+      });
+    </script>
+  </body>
+</html>
